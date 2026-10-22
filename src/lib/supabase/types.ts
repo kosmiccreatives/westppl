@@ -68,8 +68,9 @@ export type Database = {
           is_members_only: boolean;
           is_public: boolean;
           image_url: string | null;
+          rsvp_url: string | null;
           category: "party" | "dinner" | "wellness" | "art" | "music" | "fashion" | "networking" | "other";
-          created_by: string;
+          created_by: string | null;
           created_at: string;
         };
         Insert: {
@@ -85,8 +86,9 @@ export type Database = {
           is_members_only?: boolean;
           is_public?: boolean;
           image_url?: string | null;
-          category: "party" | "dinner" | "wellness" | "art" | "music" | "fashion" | "networking" | "other";
-          created_by: string;
+          rsvp_url?: string | null;
+          category?: "party" | "dinner" | "wellness" | "art" | "music" | "fashion" | "networking" | "other";
+          created_by?: string | null;
           created_at?: string;
         };
         Update: {
@@ -102,8 +104,9 @@ export type Database = {
           is_members_only?: boolean;
           is_public?: boolean;
           image_url?: string | null;
+          rsvp_url?: string | null;
           category?: "party" | "dinner" | "wellness" | "art" | "music" | "fashion" | "networking" | "other";
-          created_by?: string;
+          created_by?: string | null;
           created_at?: string;
         };
         Relationships: [];

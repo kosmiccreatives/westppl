@@ -11,19 +11,19 @@ import { membershipPerks, memberServices } from "@/lib/data/membership";
 import { communities } from "@/lib/mock/communities";
 
 export const metadata = {
-  title: "Membership — west | ppl",
+  title: "Community — west | ppl",
   description:
-    "An invite-only members community across Miami, LA, and New York — curated events, member perks, concierge, local circles, and a private member app.",
+    "A private, invitation-only community built around people worth knowing and experiences worth having — rooted in Miami, extending to New York.",
 };
 
 export default function MembersPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Invite-Only Membership"
+        eyebrow="Invitation Only"
         align="left"
-        title="Your People. Your Cities."
-        subtitle="West Ppl is a private, invite-only community across Miami, LA, and New York — curated events, member perks, concierge, and local circles, all in one member app."
+        title="People Worth Knowing."
+        subtitle="West Ppl is a private community — closer to a circle than a club. We bring together interesting, culturally curious people across Miami and New York, and give them a reason to actually know each other."
       />
 
       {/* CTAs + chapter line */}
@@ -42,7 +42,7 @@ export default function MembersPage() {
             </Link>
           </div>
           <p className="font-caps text-sm text-pink">
-            Miami &bull; Los Angeles &bull; New York
+            Miami &bull; New York
           </p>
         </FadeIn>
       </Section>
@@ -52,7 +52,7 @@ export default function MembersPage() {
         <SectionHeading
           eyebrow="Membership"
           title="What's Included"
-          description="Deep connections, unforgettable nights, and a community that has your back in every city."
+          description="We look for people who show up, contribute, and introduce good people to each other — not just consume invitations. In return, membership opens doors."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {membershipPerks.map((perk, i) => (
@@ -103,8 +103,8 @@ export default function MembersPage() {
       <Section bg="dark" border>
         <SectionHeading
           eyebrow="The Chapters"
-          title="Three Cities, One Community"
-          description="Your membership travels with you. Tap into the local circle wherever you land."
+          title="Rooted in Miami, Reaching Further"
+          description="Miami is home base. Your membership travels with you — starting with New York, and the local circle wherever you land."
         />
         <div className="grid md:grid-cols-3 gap-6">
           {communities.map((chapter, i) => (

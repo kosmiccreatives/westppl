@@ -1,382 +1,249 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Header } from "@/components/navigation/Header";
-import { Footer } from "@/components/navigation/Footer";
-import { WestPplLogo } from "@/components/icons/WestPplLogo";
+import { PageShell } from "@/components/layout/PageShell";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { EventCard } from "@/components/events/EventCard";
+import { getUpcomingEvents } from "@/lib/events";
+import { site } from "@/lib/site";
 
-// Communities
-const communities = [
-  {
-    id: "miami",
-    name: "West Ave Miami",
-    location: "Miami, Florida",
-    image: "https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=800&q=80",
-  },
-  {
-    id: "la",
-    name: "West Hollywood",
-    location: "California",
-    image: "https://images.unsplash.com/photo-1580655653885-65763b2597d0?w=800&q=80",
-  },
-  {
-    id: "nyc",
-    name: "West Village",
-    location: "New York",
-    image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&q=80",
-  },
+export const dynamic = "force-dynamic";
+
+const philosophy = ["Be Intentional.", "Be Authentic.", "Be Kind.", "Be Curious.", "Be Present."];
+
+const cities = [
+  { name: "Miami", note: "Where it started. Home base." },
+  { name: "New York", note: "Gathering as we grow." },
+  { name: "Los Angeles", note: "On the horizon." },
 ];
 
-// Concierge Categories
-const conciergeCategories = [
-  {
-    id: "travel",
-    title: "Travel",
-    description: "Curated getaways & experiences",
-    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80",
-  },
-  {
-    id: "dining",
-    title: "Dining",
-    description: "Reservations & exclusive access",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
-  },
-  {
-    id: "wellness",
-    title: "Wellness",
-    description: "Mind, body & soul",
-    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80",
-  },
-  {
-    id: "events",
-    title: "Events",
-    description: "VIP access & experiences",
-    image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",
-  },
-];
-
-// Curated Experiences
-const experiences = [
-  {
-    id: 1,
-    title: "Coachella 2025",
-    subtitle: "VIP Access Package",
-    date: "Apr 11-13",
-    image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",
-  },
-  {
-    id: 2,
-    title: "Amalfi Coast",
-    subtitle: "Private Villa Experience",
-    date: "May 22-26",
-    image: "https://images.unsplash.com/photo-1534008897995-27a23e859048?w=800&q=80",
-  },
-  {
-    id: 3,
-    title: "Paris Fashion Week",
-    subtitle: "Backstage Access",
-    date: "Jul 7-10",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-  },
-];
-
-// Flamingo Icon (kept for small accent uses)
-function FlamingoIcon({ className }: { className?: string }) {
+/** Small "— WEST PPL" attribution tag used at the foot of every spread. */
+function Attribution({ dark = false }: { dark?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 20 45"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Flamingo body - teardrop shape */}
-      <path
-        d="M10 0 C4 8, 4 16, 10 24 C16 16, 16 8, 10 0 Z"
-        fill="currentColor"
-      />
-      {/* Flamingo curved neck */}
-      <path
-        d="M10 24 Q8 32, 6 38 Q4 44, 2 48"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        fill="none"
-      />
-      {/* Flamingo foot curl */}
-      <path
-        d="M2 48 Q0 52, 4 54"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </svg>
+    <p className={`font-caps text-[10px] mt-8 ${dark ? "text-black/50" : "text-white/40"}`}>
+      — West PPL
+    </p>
   );
 }
 
-export default function Home() {
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <Header />
+export default async function Home() {
+  const events = await getUpcomingEvents(3);
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-20">
-        {/* Background Image */}
+  return (
+    <PageShell>
+      {/* ============ COVER — Hero ============ */}
+      <section className="relative min-h-[100svh] flex items-end pt-24">
         <div className="absolute inset-0 z-0">
           <Image
             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80"
-            alt="West PPL Community"
+            alt=""
             fill
-            className="object-cover opacity-40"
+            sizes="100vw"
+            className="object-cover grayscale opacity-50"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20" />
         </div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Logo */}
-            <div className="flex items-center justify-center mb-8">
-              <WestPplLogo className="h-16 lg:h-24 w-auto" />
-            </div>
+        <div className="relative z-10 w-full px-6 md:px-10 lg:px-16 xl:px-24 pb-16 lg:pb-28">
+          <div className="max-w-[1600px] mx-auto">
+            <FadeIn onView={false} y={30}>
+              <p className="font-caps text-pink mb-6">Miami &bull; New York &bull; Los Angeles</p>
 
-            {/* Eyebrow */}
-            <p className="font-caps text-sm text-pink mb-6">
-              Invite-Only &bull; Miami &bull; Los Angeles &bull; New York
-            </p>
+              <h1 className="font-headline text-[3.4rem] leading-[0.92] sm:text-7xl lg:text-8xl mb-6 max-w-4xl">
+                Good people.
+                <br />
+                Great places.
+                <br />
+                Better stories.
+              </h1>
 
-            {/* Tagline */}
-            <p className="font-body text-lg lg:text-xl text-white/80 mb-2 max-w-2xl mx-auto">
-              An invite-only members community with curated events, member perks,
-              concierge, and a private member app — across three cities.
-            </p>
-            <p className="font-caps text-xs text-white/40 mb-10">
-              An elevated home for sizzling souls.
-            </p>
+              <span className="rule-pink mb-6" />
 
-            {/* CTA */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/apply" className="btn-primary">
-                Apply for Membership
-              </Link>
-              <Link href="/members" className="btn-outline">
-                Explore Membership
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <div className="w-px h-16 bg-gradient-to-b from-white/50 to-transparent" />
-        </motion.div>
-      </section>
-
-      {/* Mission Section */}
-      <section className="py-24 px-6 md:px-10 lg:px-16 xl:px-24 border-t border-border">
-        <div className="max-w-[1200px] mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <FlamingoIcon className="w-8 h-10 text-pink mx-auto mb-6" />
-            <h2 className="font-headline text-4xl lg:text-5xl mb-6">Our Mission</h2>
-            <p className="font-body text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-              West Ppl is an elevated community for sizzling souls to build lasting friendships,
-              curate epic experiences, and share fun events in Miami and beyond. We bring together
-              creative minds, entrepreneurs, and tastemakers who want more from their social circle.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Communities Section */}
-      <section className="py-24 px-6 md:px-10 lg:px-16 xl:px-24 bg-dark-gray">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="flex items-center justify-between mb-12">
-            <div>
-              <h2 className="font-caps text-sm text-pink mb-2">Our Communities</h2>
-              <p className="font-headline text-3xl lg:text-4xl">Where We Gather</p>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {communities.map((community, i) => (
-              <motion.div
-                key={community.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link href={`/community/${community.id}`} className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden mb-4">
-                    <Image
-                      src={community.image}
-                      alt={community.name}
-                      fill
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="font-headline text-2xl text-white mb-1">{community.name}</h3>
-                      <p className="font-caps text-xs text-white/70">{community.location}</p>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Concierge Marketplace */}
-      <section className="py-24 px-6 md:px-10 lg:px-16 xl:px-24 border-t border-border">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="flex items-center justify-between mb-12">
-            <div>
-              <h2 className="font-caps text-sm text-pink mb-2">Concierge Marketplace</h2>
-              <p className="font-headline text-3xl lg:text-4xl">Your Personal Concierge</p>
-            </div>
-            <Link href="/marketplace" className="font-caps text-sm flex items-center gap-2 text-white/60 hover:text-pink transition-colors">
-              View All <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {conciergeCategories.map((cat, i) => (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link href={`/marketplace/${cat.id}`} className="group block">
-                  <div className="relative aspect-square overflow-hidden mb-4">
-                    <Image
-                      src={cat.image}
-                      alt={cat.title}
-                      fill
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors" />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-                      <h3 className="font-headline text-2xl text-white mb-2">{cat.title}</h3>
-                      <p className="font-caps text-[10px] text-white/70">{cat.description}</p>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Curated Experiences */}
-      <section className="py-24 px-6 md:px-10 lg:px-16 xl:px-24 bg-dark-gray">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="grid lg:grid-cols-12 gap-12">
-            {/* Left Column - Title */}
-            <div className="lg:col-span-4">
-              <h2 className="font-caps text-sm text-pink mb-2">Curated Experiences</h2>
-              <p className="font-headline text-3xl lg:text-4xl mb-6">Epic Moments Await</p>
-              <p className="font-body text-white/60 mb-8">
-                Exclusive access to the world&apos;s most sought-after events, destinations, and moments. By invitation only.
-              </p>
-              <Link href="/experiences" className="btn-pink inline-flex">
-                Discover Experiences
-              </Link>
-            </div>
-
-            {/* Right Column - Cards */}
-            <div className="lg:col-span-8">
-              <div className="grid md:grid-cols-3 gap-4">
-                {experiences.map((exp, i) => (
-                  <motion.div
-                    key={exp.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                  >
-                    <Link href={`/experiences/${exp.id}`} className="group block">
-                      <div className="relative aspect-[3/4] overflow-hidden mb-4">
-                        <Image
-                          src={exp.image}
-                          alt={exp.title}
-                          fill
-                          className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                        <div className="absolute bottom-0 left-0 right-0 p-4">
-                          <p className="font-caps text-[10px] text-pink mb-1">{exp.date}</p>
-                          <h3 className="font-headline text-xl text-white mb-1">{exp.title}</h3>
-                          <p className="font-caps text-[10px] text-white/60">{exp.subtitle}</p>
-                        </div>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
+              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+                <p className="font-body text-lg text-white/75 max-w-md">
+                  A private social community rooted in Miami. Real connections,
+                  curated gatherings, and people worth knowing.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Link href="/apply" className="btn-primary">
+                    Apply for Membership
+                  </Link>
+                  <Link href="/events" className="btn-outline">
+                    Upcoming Events
+                  </Link>
+                </div>
               </div>
-            </div>
+            </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* Join CTA Section */}
-      <section className="py-32 px-6 md:px-10 lg:px-16 xl:px-24 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
-            alt="Join West PPL"
-            fill
-            className="object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+      {/* ============ SPREAD 1 — Welcome to West (light page / photo) ============ */}
+      <section className="grid lg:grid-cols-2">
+        <div className="bg-off-white text-black flex flex-col justify-center px-6 md:px-10 lg:px-16 py-20 lg:py-0 order-2 lg:order-1">
+          <FadeIn className="max-w-md">
+            <h2 className="font-headline text-5xl lg:text-6xl mb-6">
+              Welcome
+              <br />
+              to <span className="text-pink-dark">West</span>.
+            </h2>
+            <p className="font-body text-lg text-black/70 mb-6 leading-relaxed">
+              We&apos;re a private community for people who value connection,
+              culture, and a good table — and who&apos;d rather meet in real
+              life than scroll past each other.
+            </p>
+            <p className="font-body text-lg font-medium mb-8">
+              Less networking. More friends.
+            </p>
+            <Link href="/about" className="font-caps text-xs inline-flex items-center gap-2 border-b border-black pb-1 hover:text-pink-dark hover:border-pink-dark transition-colors">
+              Our story <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+            </Link>
+            <Attribution dark />
+          </FadeIn>
         </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-xl"
-          >
-            <FlamingoIcon className="w-10 h-12 text-pink mb-6" />
-            <h2 className="font-headline text-5xl lg:text-6xl mb-6">
-              Ready to Join?
-            </h2>
-            <p className="font-body text-lg text-white/70 mb-8">
-              Become part of an elevated community of sizzling souls. Apply for membership and start curating your epic experiences.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/apply" className="btn-primary">
-                Apply for Membership
-              </Link>
-              <Link href="/about" className="btn-outline">
-                Learn More
-              </Link>
-            </div>
-          </motion.div>
+        <div className="relative min-h-[60vw] lg:min-h-[80vh] order-1 lg:order-2">
+          <Image
+            src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200&q=80"
+            alt="Poolside at golden hour"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover grayscale"
+          />
         </div>
       </section>
 
-      <Footer />
-    </div>
+      {/* ============ Upcoming events ============ */}
+      <section className="py-24 lg:py-32 px-6 md:px-10 lg:px-16 xl:px-24">
+        <div className="max-w-[1200px] mx-auto">
+          <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
+            <div>
+              <p className="font-caps text-pink mb-3">Gatherings</p>
+              <h2 className="font-headline text-4xl lg:text-6xl">What&apos;s Coming Up</h2>
+            </div>
+            {events.length > 0 && (
+              <Link href="/events" className="font-caps text-xs inline-flex items-center gap-2 text-white/70 hover:text-pink transition-colors">
+                All events <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+              </Link>
+            )}
+          </FadeIn>
+
+          {events.length > 0 ? (
+            <div className="border-b border-border">
+              {events.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          ) : (
+            <FadeIn className="border-t border-border pt-10 grid md:grid-cols-2 gap-8 items-end">
+              <p className="font-body text-lg text-white/70 max-w-md">
+                Dinners, music nights, slow mornings by the water. The next
+                gatherings will be announced here and on{" "}
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-pink hover:underline">
+                  Instagram
+                </a>{" "}
+                soon.
+              </p>
+              <div className="md:text-right">
+                <Link href="/apply" className="btn-pink">
+                  Apply to be first to know
+                </Link>
+              </div>
+            </FadeIn>
+          )}
+        </div>
+      </section>
+
+      {/* ============ SPREAD 2 — Our Philosophy (portrait / dark page) ============ */}
+      <section className="grid lg:grid-cols-2">
+        <div className="relative min-h-[70vw] lg:min-h-[85vh]">
+          <Image
+            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=80"
+            alt="Portrait in black and white"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover grayscale"
+          />
+        </div>
+
+        <div className="bg-charcoal flex flex-col justify-center px-6 md:px-10 lg:px-16 py-20 lg:py-0">
+          <FadeIn className="max-w-md">
+            <h2 className="font-headline text-4xl lg:text-5xl mb-8">Our Philosophy</h2>
+            <ul className="space-y-3 mb-8">
+              {philosophy.map((line) => (
+                <li key={line} className="font-body text-lg text-white/80">
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <p className="font-headline text-2xl text-pink">Be West.</p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* ============ Cities ============ */}
+      <section className="py-24 lg:py-32 px-6 md:px-10 lg:px-16 xl:px-24 border-t border-border">
+        <div className="max-w-[1200px] mx-auto">
+          <FadeIn>
+            <p className="font-caps text-pink mb-3">Where We Gather</p>
+            <h2 className="font-headline text-4xl lg:text-6xl mb-12">Rooted in Miami</h2>
+          </FadeIn>
+          <div className="grid md:grid-cols-3 border-t border-border">
+            {cities.map((city, i) => (
+              <FadeIn
+                key={city.name}
+                delay={i * 0.08}
+                className="py-8 md:py-10 border-b md:border-b-0 md:border-r last:border-r-0 border-border md:px-8 first:md:pl-0"
+              >
+                <p className={`font-headline text-4xl ${i === 0 ? "text-white" : "text-white/60"}`}>
+                  {city.name}
+                </p>
+                <p className="font-body text-sm text-white/50 mt-2">{city.note}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ SPREAD 3 — Pull quote ============ */}
+      <section className="grid lg:grid-cols-2 border-t border-border">
+        <div className="bg-black flex flex-col justify-center px-6 md:px-10 lg:px-16 py-20 lg:py-0">
+          <FadeIn className="max-w-md">
+            <span aria-hidden className="quote-mark text-8xl block mb-2">&ldquo;</span>
+            <blockquote className="font-headline text-3xl lg:text-4xl leading-[1.05] mb-6">
+              Surround yourself with the right people, in the right places,
+              doing the right things.
+            </blockquote>
+            <Attribution />
+          </FadeIn>
+        </div>
+
+        <div className="relative min-h-[60vw] lg:min-h-[70vh]">
+          <Image
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80"
+            alt="A set dinner table"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover grayscale"
+          />
+        </div>
+      </section>
+
+      {/* ============ Closing CTA ============ */}
+      <section className="py-28 lg:py-36 px-6 md:px-10 lg:px-16 xl:px-24 border-t border-border">
+        <FadeIn className="max-w-[760px] mx-auto text-center">
+          <span className="rule-pink mx-auto mb-8" />
+          <h2 className="font-headline text-5xl lg:text-7xl mb-6">Come Say Hello</h2>
+          <p className="font-body text-lg text-white/70 mb-10 max-w-lg mx-auto">
+            We&apos;re looking for people who add to the room — not just people
+            who want in it. Tell us who you are.
+          </p>
+          <Link href="/apply" className="btn-primary">
+            Apply for Membership
+          </Link>
+        </FadeIn>
+      </section>
+    </PageShell>
   );
 }

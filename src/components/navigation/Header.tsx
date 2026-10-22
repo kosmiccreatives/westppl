@@ -2,52 +2,41 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { WestPplLogoSmall } from "@/components/icons/WestPplLogo";
-import { createClient } from "@/lib/supabase/client";
+import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import { site } from "@/lib/site";
 
 const navItems = [
-  { label: "Community", href: "/community" },
-  { label: "Experiences", href: "/experiences" },
-  { label: "Marketplace", href: "/marketplace" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Events", href: "/events" },
 ];
 
 export function Header() {
-  const router = useRouter();
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAuthed, setIsAuthed] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock page scroll while the menu is open.
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => setIsAuthed(!!data.user));
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsAuthed(!!session);
-    });
-    return () => subscription.unsubscribe();
-  }, []);
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
-  const handleSignOut = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    setMobileMenuOpen(false);
-    router.push("/");
-    router.refresh();
-  };
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -60,60 +49,33 @@ export function Header() {
       >
         <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 xl:px-24">
           <div className="flex items-center justify-between h-24 lg:h-28">
-            {/* Logo */}
-            <Link href="/" className="flex items-center">
+            <Link href="/" aria-label="West PPL home" className="flex items-center">
               <WestPplLogoSmall className="h-20 lg:h-24 w-auto text-white" />
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="font-caps text-xs text-white/80 hover:text-pink transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            {/* Right Side */}
-            <div className="flex items-center gap-4">
-              {isAuthed ? (
-                <>
+            <div className="flex items-center gap-8">
+              <nav aria-label="Main" className="hidden md:flex items-center gap-8">
+                {navItems.map((item) => (
                   <Link
-                    href="/dashboard"
-                    className="hidden lg:inline-flex font-caps text-xs text-white/80 hover:text-pink transition-colors"
+                    key={item.label}
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`font-caps text-xs transition-colors hover:text-pink ${
+                      isActive(item.href) ? "text-pink" : "text-white/80"
+                    }`}
                   >
-                    Dashboard
+                    {item.label}
                   </Link>
-                  <button
-                    onClick={handleSignOut}
-                    className="hidden lg:inline-flex btn-primary text-xs py-2 px-4"
-                  >
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="hidden lg:inline-flex font-caps text-xs text-white/80 hover:text-pink transition-colors"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    href="/apply"
-                    className="hidden lg:inline-flex btn-primary text-xs py-2 px-4"
-                  >
-                    Join
-                  </Link>
-                </>
-              )}
+                ))}
+              </nav>
+              <Link href="/apply" className="btn-primary text-[10px] md:text-xs py-2 px-4 md:py-2.5 md:px-5">
+                Apply
+              </Link>
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 text-white hover:text-pink transition-colors"
+                aria-label="Open menu"
+                aria-expanded={mobileMenuOpen}
+                className="md:hidden p-2 -mr-2 text-white hover:text-pink transition-colors"
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -125,83 +87,56 @@ export function Header() {
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/80"
-              onClick={() => setMobileMenuOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.3 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-black border-l border-border"
-            >
-              <div className="flex items-center justify-between p-6 border-b border-border">
-                <WestPplLogoSmall className="h-8 w-auto text-white" />
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 text-white hover:text-pink transition-colors"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-              <nav className="p-6">
-                <ul className="space-y-1">
-                  {navItems.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block py-3 font-headline text-3xl text-white hover:text-pink transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-border space-y-3">
-                {isAuthed ? (
-                  <>
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-black flex flex-col"
+          >
+            <div className="flex items-center justify-between h-24 px-6">
+              <WestPplLogoSmall className="h-20 w-auto text-white" />
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+                className="p-2 -mr-2 text-white hover:text-pink transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            <nav aria-label="Mobile" className="flex-1 px-6 pt-10">
+              <ul className="space-y-2">
+                {[{ label: "Home", href: "/" }, ...navItems].map((item) => (
+                  <li key={item.label}>
                     <Link
-                      href="/dashboard"
+                      href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="btn-outline w-full"
+                      className="block py-2 font-headline text-5xl text-white hover:text-pink transition-colors"
                     >
-                      Dashboard
+                      {item.label}
                     </Link>
-                    <button
-                      onClick={handleSignOut}
-                      className="btn-primary w-full"
-                    >
-                      Sign Out
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/login"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="btn-outline w-full"
-                    >
-                      Sign In
-                    </Link>
-                    <Link
-                      href="/apply"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="btn-primary w-full"
-                    >
-                      Join West Ppl
-                    </Link>
-                  </>
-                )}
-              </div>
-            </motion.div>
-          </>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="px-6 pb-10 space-y-6">
+              <Link href="/apply" onClick={() => setMobileMenuOpen(false)} className="btn-primary w-full">
+                Apply for Membership
+              </Link>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 font-caps text-xs text-white/60"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                {site.instagramHandle}
+              </a>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

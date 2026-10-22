@@ -70,12 +70,15 @@ export default function AdminApplicationsPage() {
     })();
   }, []);
 
-  const reject = async (id: string) => {
+  // Approval is a manual status change only — reach out to the applicant by
+  // email yourself. (No member accounts are created in V1.)
+  const setStatus = async (id: string, status: ApplicationRow["status"]) => {
     setBusyId(id);
+    setError(null);
     const supabase = createClient();
     const { error } = await supabase
       .from("applications")
-      .update({ status: "rejected" })
+      .update({ status })
       .eq("id", id);
     setBusyId(null);
     if (error) {
@@ -83,30 +86,11 @@ export default function AdminApplicationsPage() {
       return;
     }
     setApplications((apps) =>
-      apps.map((app) => (app.id === id ? { ...app, status: "rejected" } : app))
+      apps.map((app) => (app.id === id ? { ...app, status } : app))
     );
   };
-
-  // Approve goes through the server route: it creates the member account
-  // (auth user + members row + card number) using the service-role key.
-  const approve = async (id: string) => {
-    setBusyId(id);
-    setError(null);
-    const res = await fetch("/api/admin/applications/approve", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ applicationId: id }),
-    });
-    setBusyId(null);
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      setError(body.error ?? "Could not approve application.");
-      return;
-    }
-    setApplications((apps) =>
-      apps.map((app) => (app.id === id ? { ...app, status: "approved" } : app))
-    );
-  };
+  const approve = (id: string) => setStatus(id, "approved");
+  const reject = (id: string) => setStatus(id, "rejected");
 
   const filtered = applications.filter((app) => {
     const matchesSearch =
@@ -292,7 +276,7 @@ export default function AdminApplicationsPage() {
                         <p>{app.title || "—"}{app.company ? ` · ${app.company}` : ""}</p>
                         <p>{app.industry || "Industry not specified"}</p>
                         <p className="text-muted mt-2">
-                          Referral: {app.referral || "Not specified"}
+                          Heard about us: {app.referral || "Not specified"}
                         </p>
                       </div>
                     </div>
@@ -359,6 +343,15 @@ export default function AdminApplicationsPage() {
                       })}
                     </p>
 
+                    {app.status !== "pending" && (
+                      <button
+                        disabled={busyId === app.id}
+                        onClick={() => setStatus(app.id, "pending")}
+                        className="font-caps text-[10px] text-muted hover:text-white disabled:opacity-50"
+                      >
+                        Move back to pending
+                      </button>
+                    )}
                     {app.status === "pending" && (
                       <div className="flex gap-3">
                         <button

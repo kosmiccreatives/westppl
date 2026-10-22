@@ -1,29 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  LayoutDashboard,
-  Calendar,
-  Users,
-  FileText,
-  ClipboardList,
-  Settings,
-  LogOut,
-} from "lucide-react";
-import { Logo } from "@/components/navigation/Logo";
+import { Calendar, ClipboardList, LogOut } from "lucide-react";
+import { WestPplLogoSmall } from "@/components/icons/WestPplLogo";
 import { createClient } from "@/lib/supabase/client";
-import { useCurrentMember } from "@/lib/hooks/useCurrentMember";
 
 const navItems = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/events", label: "Events", icon: Calendar },
-  { href: "/admin/members", label: "Members", icon: Users },
   { href: "/admin/applications", label: "Applications", icon: ClipboardList },
-  { href: "/admin/articles", label: "Articles", icon: FileText },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/admin/events", label: "Events", icon: Calendar },
 ];
+
+type Access = "loading" | "admin" | "denied";
 
 export default function AdminLayout({
   children,
@@ -32,15 +21,28 @@ export default function AdminLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { member, loading } = useCurrentMember();
+  const [access, setAccess] = useState<Access>("loading");
 
-  // Admin-only gate. Middleware already requires a session for /admin; this
-  // additionally enforces the is_admin flag and bounces non-admins.
+  // Middleware already requires a session for /admin; this additionally
+  // checks the is_admin flag on the signed-in user's members row.
   useEffect(() => {
-    if (!loading && member && !member.isAdmin) {
-      router.replace("/dashboard");
-    }
-  }, [loading, member, router]);
+    (async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        router.replace("/login?redirect=/admin");
+        return;
+      }
+      const { data } = await supabase
+        .from("members")
+        .select("is_admin")
+        .eq("id", user.id)
+        .maybeSingle();
+      setAccess(data?.is_admin ? "admin" : "denied");
+    })();
+  }, [router]);
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -49,7 +51,7 @@ export default function AdminLayout({
     router.refresh();
   };
 
-  if (loading || !member?.isAdmin) {
+  if (access === "loading") {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <p className="font-caps text-xs text-muted">Loading…</p>
@@ -57,16 +59,29 @@ export default function AdminLayout({
     );
   }
 
-  const isActive = (href: string) =>
-    pathname === href || (href !== "/admin" && pathname.startsWith(href));
+  if (access === "denied") {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-6 px-6 text-center">
+        <p className="font-headline text-3xl">No admin access</p>
+        <p className="font-body text-sm text-muted max-w-sm">
+          This account isn&apos;t set up as a West PPL admin.
+        </p>
+        <button onClick={handleSignOut} className="btn-outline">
+          Sign Out
+        </button>
+      </div>
+    );
+  }
+
+  const isActive = (href: string) => pathname.startsWith(href);
 
   return (
     <div className="min-h-screen bg-background lg:flex">
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex w-64 shrink-0 border-r border-border bg-background flex-col">
         <div className="p-6 border-b border-border">
-          <Link href="/admin">
-            <Logo className="h-6" />
+          <Link href="/admin/applications">
+            <WestPplLogoSmall className="h-12 w-auto" />
           </Link>
           <p className="text-xs text-muted mt-2">Admin Panel</p>
         </div>
@@ -105,8 +120,8 @@ export default function AdminLayout({
       {/* Mobile top bar */}
       <header className="lg:hidden border-b border-border">
         <div className="flex items-center justify-between p-4">
-          <Link href="/admin">
-            <Logo className="h-5" />
+          <Link href="/admin/applications">
+            <WestPplLogoSmall className="h-10 w-auto" />
           </Link>
           <button
             onClick={handleSignOut}

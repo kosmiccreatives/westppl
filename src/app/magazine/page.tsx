@@ -1,6 +1,7 @@
 "use client";
 
 import { Header } from "@/components/navigation/Header";
+import { Footer } from "@/components/navigation/Footer";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -84,7 +85,7 @@ export default function MagazinePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="font-caps text-muted">West Mag</span>
+            <span className="font-caps text-muted">The Journal</span>
             <h1 className="font-headline text-6xl lg:text-8xl mt-4">
               Stories Worth
               <br />
@@ -221,17 +222,7 @@ export default function MagazinePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white py-12 px-6 md:px-10 lg:px-16 xl:px-24">
-        <div className="max-w-[1600px] mx-auto text-center">
-          <Link href="/" className="font-headline text-2xl">
-            WEST
-          </Link>
-          <p className="font-caps text-subtle mt-4">
-            &copy; 2025 West Ave Group. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

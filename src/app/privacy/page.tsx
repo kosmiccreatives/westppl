@@ -1,68 +1,83 @@
-"use client";
+import type { Metadata } from "next";
+import { LegalPage } from "@/components/layout/LegalPage";
+import { site } from "@/lib/site";
 
-import { Header } from "@/components/navigation/Header";
-import Link from "next/link";
-import { motion } from "framer-motion";
+export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
-      <Header />
-
-      <section className="pt-24 lg:pt-32 pb-24 px-6 md:px-10 lg:px-16 xl:px-24">
-        <div className="max-w-[900px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="font-caps text-muted">Legal</span>
-            <h1 className="font-headline text-6xl lg:text-7xl mt-4">
-              Privacy Policy
-            </h1>
-            <p className="font-caps text-muted mt-6">Last updated: January 2025</p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 space-y-8 font-body text-muted"
-          >
-            <section>
-              <h2 className="font-headline text-2xl text-white mb-4">Information We Collect</h2>
-              <p>We collect information you provide directly to us, including name, email, and other contact information when you apply for membership, use our services, or communicate with us.</p>
-            </section>
-
-            <section>
-              <h2 className="font-headline text-2xl text-white mb-4">How We Use Your Information</h2>
-              <p>We use the information we collect to provide, maintain, and improve our services, process transactions, send communications, and personalize your experience.</p>
-            </section>
-
-            <section>
-              <h2 className="font-headline text-2xl text-white mb-4">Information Sharing</h2>
-              <p>We do not sell your personal information. We may share information with service providers who assist us in operating our platform, and as required by law.</p>
-            </section>
-
-            <section>
-              <h2 className="font-headline text-2xl text-white mb-4">Your Rights</h2>
-              <p>You have the right to access, correct, or delete your personal information. Contact us at privacy@westavegroup.com for any privacy-related requests.</p>
-            </section>
-
-            <section>
-              <h2 className="font-headline text-2xl text-white mb-4">Contact</h2>
-              <p>For questions about this Privacy Policy, please contact us at privacy@westavegroup.com.</p>
-            </section>
-          </motion.div>
-        </div>
+    <LegalPage title="Privacy Policy" updated="October 2026">
+      <section>
+        <p>
+          This policy explains what West PPL collects through this website and
+          what we do with it. The short version: we collect only what we need to
+          review membership applications and run our events, and we never sell it.
+        </p>
       </section>
 
-      <footer className="bg-black text-white py-12 px-6 md:px-10 lg:px-16 xl:px-24">
-        <div className="max-w-[1600px] mx-auto text-center">
-          <Link href="/" className="font-headline text-2xl">WEST</Link>
-          <p className="font-caps text-subtle mt-4">&copy; 2025 West Ave Group.</p>
-        </div>
-      </footer>
-    </main>
+      <section>
+        <h2>What we collect</h2>
+        <ul>
+          <li>
+            <strong>Membership applications:</strong> your name, email, phone,
+            city, birthday, address, social profile, work details, references,
+            and your answers to our questions.
+          </li>
+          <li>
+            <strong>Site usage:</strong> anonymous analytics (pages visited,
+            device and browser type, approximate location) collected by Google
+            Analytics using cookies.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How we use it</h2>
+        <p>
+          Application details are used only to review your application, contact
+          you about it, and — if you join — to invite you to gatherings. Analytics
+          help us understand how the site is used so we can improve it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Who can see it</h2>
+        <p>
+          Applications are visible only to the small West PPL team that reviews
+          them. We use trusted service providers to run the site — Supabase
+          (secure data storage), Resend (email notifications), Google Analytics
+          (site statistics), and our website host — who process data only on our
+          behalf. RSVPs for events are handled by external services such as
+          Partiful, under their own privacy policies. We do not sell or rent your
+          personal information.
+        </p>
+      </section>
+
+      <section>
+        <h2>How long we keep it</h2>
+        <p>
+          We keep applications for as long as needed to review them and maintain
+          membership records. You can ask us to delete yours at any time.
+        </p>
+      </section>
+
+      <section>
+        <h2>Your choices</h2>
+        <p>
+          You can ask to see, correct, or delete the information we hold about
+          you by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. You
+          can block analytics cookies in your browser settings without affecting
+          the site.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy? Email{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </section>
+    </LegalPage>
   );
 }

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { site } from "@/lib/site";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -35,7 +36,7 @@ export default function LoginPage() {
 
     // Honor a ?redirect= param set by the auth middleware, else go to dashboard.
     const params = new URLSearchParams(window.location.search);
-    const redirect = params.get("redirect") || "/dashboard";
+    const redirect = params.get("redirect") || "/admin";
     router.push(redirect);
     router.refresh();
   };
@@ -60,7 +61,7 @@ export default function LoginPage() {
                 Back
               </h1>
               <p className="font-body text-xl text-muted mt-6 max-w-md">
-                Access your member dashboard, manage bookings, and explore exclusive content.
+                Team sign-in for managing events and reviewing applications.
               </p>
               <div className="mt-12">
                 <p className="font-caps text-muted">Not a member yet?</p>
@@ -78,16 +79,18 @@ export default function LoginPage() {
               className="bg-dark-gray p-8 sm:p-10 lg:p-12 max-w-md w-full mx-auto lg:mx-0 lg:ml-auto"
             >
               <div className="flex items-center gap-1 mb-10">
-                <span className="font-headline text-3xl">WEST</span>
-                <span className="font-caps text-[10px] text-muted mt-2">MEMBERS</span>
+                <span className="font-headline text-3xl">WEST PPL</span>
+                <span className="font-caps text-[10px] text-muted mt-2 ml-2">ADMIN</span>
               </div>
 
               <form className="space-y-6" onSubmit={handleSubmit}>
                 <div>
-                  <label className="font-caps text-sm text-muted block mb-2">
+                  <label htmlFor="email" className="font-caps text-sm text-muted block mb-2">
                     Email
                   </label>
                   <input
+                    id="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={email}
@@ -98,10 +101,12 @@ export default function LoginPage() {
                 </div>
 
                 <div>
-                  <label className="font-caps text-sm text-muted block mb-2">
+                  <label htmlFor="password" className="font-caps text-sm text-muted block mb-2">
                     Password
                   </label>
                   <input
+                    id="password"
+                    autoComplete="current-password"
                     type="password"
                     required
                     value={password}
@@ -115,11 +120,7 @@ export default function LoginPage() {
                   <p className="font-body text-sm text-red-400">{error}</p>
                 )}
 
-                <div className="flex items-center justify-between">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" className="w-4 h-4 accent-white" />
-                    <span className="font-caps text-xs text-muted">Remember me</span>
-                  </label>
+                <div className="flex items-center justify-end">
                   <Link href="/forgot-password" className="font-caps text-xs text-muted hover:text-white transition-colors">
                     Forgot Password?
                   </Link>
@@ -137,9 +138,9 @@ export default function LoginPage() {
               <div className="mt-8 pt-8 border-t border-border">
                 <p className="font-caps text-sm text-muted text-center">
                   Need assistance?{" "}
-                  <Link href="/contact" className="text-white hover:underline">
-                    Contact Support
-                  </Link>
+                  <a href={`mailto:${site.email}`} className="text-white hover:underline">
+                    Email us
+                  </a>
                 </p>
               </div>
 
@@ -155,17 +156,6 @@ export default function LoginPage() {
         </Container>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white py-12">
-        <Container className="text-center">
-          <Link href="/" className="font-headline text-2xl">
-            WEST
-          </Link>
-          <p className="font-caps text-subtle mt-4">
-            &copy; 2025 West Ave Group. All rights reserved.
-          </p>
-        </Container>
-      </footer>
     </main>
   );
 }

@@ -1,42 +1,53 @@
-import type { Metadata } from "next";
-import { Bebas_Neue, Special_Elite } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anton, Archivo } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas",
+const anton = Anton({
+  variable: "--font-headline",
   subsets: ["latin"],
   weight: "400",
 });
 
-const specialElite = Special_Elite({
-  variable: "--font-typewriter",
+const archivo = Archivo({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "west | ppl - Elevated Community for Sizzling Souls",
-  description:
-    "West Ppl is an elevated community for sizzling souls to build lasting friendships, curate epic experiences, and share fun events in Miami, LA, and NYC.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — ${site.tagline}`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
   keywords: [
     "west ppl",
-    "elevated community",
+    "private social community",
     "miami",
-    "los angeles",
+    "members club",
+    "curated events",
     "new york",
-    "west ave miami",
-    "west hollywood",
-    "west village",
-    "curated experiences",
-    "friendships",
-    "events",
+    "los angeles",
   ],
   openGraph: {
-    title: "west | ppl",
-    description:
-      "An elevated community for sizzling souls to build lasting friendships and curate epic experiences.",
+    title: site.name,
+    description: site.description,
+    siteName: site.name,
     type: "website",
+    locale: "en_US",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -47,9 +58,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bebasNeue.variable} ${specialElite.variable} h-full antialiased`}
+      className={`${anton.variable} ${archivo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-black text-white">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

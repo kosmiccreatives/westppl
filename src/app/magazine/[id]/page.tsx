@@ -180,10 +180,10 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
       <footer className="bg-black text-white py-12 px-6 md:px-10 lg:px-16 xl:px-24 mt-12">
         <div className="max-w-[1600px] mx-auto text-center">
           <Link href="/" className="font-headline text-2xl">
-            WEST
+            West Ppl
           </Link>
           <p className="font-caps text-subtle mt-4">
-            &copy; 2025 West Ave Group. All rights reserved.
+            &copy; 2025 West Ppl. All rights reserved.
           </p>
         </div>
       </footer>

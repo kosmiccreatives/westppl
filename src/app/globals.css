@@ -7,8 +7,10 @@
   --black: #000000;
   --white: #ffffff;
 
-  /* Brand colors */
-  --pink: #E8A0A0;
+  /* Brand colors - restrained blush accent, warm off-white, charcoals */
+  --pink: #F2BCC7;
+  --pink-dark: #E39AAA;
+  --off-white: #F4F0EA;
   --dark-gray: #1a1a1a;
   --mid-gray: #333333;
   --charcoal: #2a2a2a;
@@ -16,7 +18,7 @@
 
   /* Functional */
   --muted: #888888;
-  --subtle: #666666;
+  --subtle: #7a7a7a;
   --border: #333333;
   --border-light: #444444;
 }
@@ -27,6 +29,8 @@
   --color-black: var(--black);
   --color-white: var(--white);
   --color-pink: var(--pink);
+  --color-pink-dark: var(--pink-dark);
+  --color-off-white: var(--off-white);
   --color-dark-gray: var(--dark-gray);
   --color-mid-gray: var(--mid-gray);
   --color-charcoal: var(--charcoal);
@@ -35,8 +39,8 @@
   --color-subtle: var(--subtle);
   --color-border: var(--border);
   --color-border-light: var(--border-light);
-  --font-bebas: var(--font-bebas);
-  --font-typewriter: var(--font-typewriter);
+  --font-headline: var(--font-headline);
+  --font-body: var(--font-body);
 }
 
 /* Must live in @layer base — an unlayered reset would override every Tailwind
@@ -58,36 +62,54 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-typewriter), 'Courier New', monospace;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 14px;
-  line-height: 1.8;
-  letter-spacing: 0.02em;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
-/* Bebas Neue for headlines - bold, condensed, impactful */
+/* Anton for headlines - bold, condensed, editorial */
 .font-headline {
-  font-family: var(--font-bebas), 'Bebas Neue', Impact, sans-serif;
+  font-family: var(--font-headline), Impact, sans-serif;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   line-height: 0.95;
   text-transform: uppercase;
 }
 
-/* Typewriter for body copy */
+/* Archivo for body copy */
 .font-body {
-  font-family: var(--font-typewriter), 'Courier New', monospace;
-  letter-spacing: 0.02em;
-  line-height: 1.8;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.6;
 }
 
-/* Typewriter caps utility */
+/* Small tracked-caps label utility - section eyebrows, tags, nav */
 .font-caps {
-  font-family: var(--font-typewriter), 'Courier New', monospace;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 0.75rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+/* Short accent rule - the pink dash under eyebrows/headings in the West Ppl
+   magazine spreads. */
+.rule-pink {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--pink);
+}
+
+/* Oversized pull-quote mark, used before pink editorial quotes. */
+.quote-mark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  line-height: 0.6;
+  color: var(--pink);
 }
 
 /* Smooth scrolling */
@@ -112,7 +134,7 @@ html {
   background: var(--black);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--pink);
+  background: var(--mid-gray);
 }
 
 /* Selection */
@@ -255,9 +277,10 @@ img {
   padding: 0.875rem 2rem;
   background: var(--pink);
   color: var(--black);
-  font-family: var(--font-typewriter), 'Courier New', monospace;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
   font-size: 0.75rem;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   border: 1px solid var(--pink);
   cursor: pointer;
@@ -275,9 +298,10 @@ img {
   padding: 0.875rem 2rem;
   background: transparent;
   color: var(--white);
-  font-family: var(--font-typewriter), 'Courier New', monospace;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
   font-size: 0.75rem;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   border: 1px solid var(--white);
   cursor: pointer;
@@ -295,9 +319,10 @@ img {
   padding: 0.875rem 2rem;
   background: transparent;
   color: var(--pink);
-  font-family: var(--font-typewriter), 'Courier New', monospace;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
   font-size: 0.75rem;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   border: 1px solid var(--pink);
   cursor: pointer;
@@ -315,9 +340,10 @@ img {
   padding: 0.875rem 2rem;
   background: var(--white);
   color: var(--black);
-  font-family: var(--font-typewriter), 'Courier New', monospace;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
   font-size: 0.75rem;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   border: 1px solid var(--white);
   cursor: pointer;
@@ -326,4 +352,62 @@ img {
 .btn-white:hover {
   background: transparent;
   color: var(--white);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* Shared form field style (apply form, admin forms) */
+.field {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
+  font-size: 16px; /* 16px stops iOS zooming into inputs */
+  border-radius: 0;
+  transition: border-color 0.2s ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+.field::placeholder {
+  color: var(--subtle);
+}
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-body), Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+select.field option {
+  background: var(--dark-gray);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

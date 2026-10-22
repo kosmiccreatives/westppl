@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 
 const pressItems = [
-  { outlet: "Forbes", title: "West Ave Group Redefines Luxury Membership", date: "March 2025" },
+  { outlet: "Forbes", title: "West Ppl Redefines Luxury Membership", date: "March 2025" },
   { outlet: "Vogue", title: "Inside the World of West", date: "February 2025" },
   { outlet: "Bloomberg", title: "The Rise of Curated Experiences", date: "January 2025" },
 ];
@@ -29,7 +29,7 @@ export default function PressPage() {
               In the News
             </h1>
             <p className="font-body text-xl text-muted mt-6">
-              Media coverage and press resources for West Ave Group.
+              Media coverage and press resources for West Ppl.
             </p>
           </motion.div>
 
@@ -72,8 +72,8 @@ export default function PressPage() {
 
       <footer className="bg-black text-white py-12 px-6 md:px-10 lg:px-16 xl:px-24">
         <div className="max-w-[1600px] mx-auto text-center">
-          <Link href="/" className="font-headline text-2xl">WEST</Link>
-          <p className="font-caps text-subtle mt-4">&copy; 2025 West Ave Group.</p>
+          <Link href="/" className="font-headline text-2xl">West Ppl</Link>
+          <p className="font-caps text-subtle mt-4">&copy; 2025 West Ppl.</p>
         </div>
       </footer>
     </main>

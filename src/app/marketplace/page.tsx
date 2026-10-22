@@ -1,6 +1,7 @@
 "use client";
 
 import { Header } from "@/components/navigation/Header";
+import { Footer } from "@/components/navigation/Footer";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -59,17 +60,16 @@ export default function MarketplacePage() {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-flex items-center gap-2 font-caps text-[10px] text-pink bg-pink/15 px-3 py-1 mb-4">
-              Launching Soon
+              Rolling Out to Members
             </span>
             <h1 className="font-headline text-6xl lg:text-8xl mt-2">
-              The Member
-              <br />
-              Marketplace
+              Access
             </h1>
             <p className="font-body text-xl text-muted mt-6 max-w-2xl">
-              A trusted, member-powered marketplace — local recommendations,
-              member offers, creative services, stays, and brand perks, all from
-              within the West Ppl community. Rolling out soon.
+              Membership opens doors beyond the guest list — reservations,
+              preferred venues, trusted services, and recommendations from
+              people who&apos;ve actually been there. Not a marketplace. A
+              standing favor, always available.
             </p>
           </motion.div>
         </div>
@@ -117,12 +117,12 @@ export default function MarketplacePage() {
         <div className="max-w-3xl mx-auto text-center">
           <span className="font-caps text-sm text-pink">Built by Members</span>
           <h2 className="font-headline text-4xl lg:text-5xl mt-4">
-            A Marketplace You Can Trust
+            Access You Can Trust
           </h2>
           <p className="font-body text-lg text-white/60 mt-6">
-            No noise, no spam — just trusted services, offers, and recommendations
-            from people in the community. Want to list something when it opens?
-            Your concierge can help.
+            No noise, no spam — just trusted recommendations and standing
+            introductions from people in the community. Have something worth
+            offering members when this opens up? Your concierge can help.
           </p>
           <Link
             href="/dashboard/concierge"
@@ -166,17 +166,7 @@ export default function MarketplacePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white py-12 px-6 md:px-10 lg:px-16 xl:px-24">
-        <div className="max-w-[1600px] mx-auto text-center">
-          <Link href="/" className="font-headline text-2xl">
-            WEST
-          </Link>
-          <p className="font-caps text-subtle mt-4">
-            &copy; 2025 West Ave Group. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

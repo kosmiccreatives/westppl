@@ -1,6 +1,7 @@
 "use client";
 
 import { Header } from "@/components/navigation/Header";
+import { Footer } from "@/components/navigation/Footer";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -90,7 +91,8 @@ export default function ExperiencesPage() {
             </h1>
             <p className="font-body text-xl text-muted mt-6 max-w-2xl">
               Members-only dinners, music nights, art previews, wellness mornings,
-              and the occasional trip — across Miami, LA, and New York.
+              and the occasional trip — kept small on purpose, in Miami, New York,
+              and wherever the chapters take us next.
             </p>
           </motion.div>
         </div>
@@ -233,17 +235,7 @@ export default function ExperiencesPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white py-12 px-6 md:px-10 lg:px-16 xl:px-24">
-        <div className="max-w-[1600px] mx-auto text-center">
-          <Link href="/" className="font-headline text-2xl">
-            WEST
-          </Link>
-          <p className="font-caps text-subtle mt-4">
-            &copy; 2025 West Ave Group. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }
